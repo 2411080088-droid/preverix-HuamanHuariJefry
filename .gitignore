@@ -1,0 +1,23 @@
+# Variables de entorno y claves de API
+.env
+.env.local
+.env.*.local
+
+# Dependencias
+/vendor/
+/node_modules/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+/logs/
+
+# Archivos temporales de XAMPP
+*.tmp
+
+# IDE
+.vscode/
+.idea/
