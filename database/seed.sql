@@ -11,9 +11,9 @@ INSERT INTO organizaciones (razon_social, nombre_comercial, alias_es, alias_en, 
 
 -- 2. FUENTES (6): 3 reales + 3 simuladas
 INSERT INTO fuentes (enlace_o_documento, autor, seccion, fecha_dato, fecha_consulta, es_simulada) VALUES
-('https://www.lasbambas.com/proveedores',                   'MMG Las Bambas S.A.', 'Portal de Proveedores',        '2024-01-01', '2026-12-06', 0),
-('https://www.lasbambas.com/sostenibilidad/reporte-2023',   'MMG Las Bambas S.A.', 'Reporte de Sostenibilidad 2023','2023-12-31', '2026-12-06', 0),
-('https://www.lasbambas.com/operaciones',                   'MMG Las Bambas S.A.', 'Estructura Organizacional',    '2024-06-01', '2026-12-06', 0),
+('https://www.lasbambas.com/menu-principal-innovacion-programa-de-transformacion-digital-en-mineria', 'MMG Las Bambas S.A.', 'Programa de Transformacion Digital DMX', NULL, '2026-12-06', 0),
+('https://www.lasbambas.com/seccion-sostenibilidad-gestion-ambiental',                               'MMG Las Bambas S.A.', 'Gestion Ambiental e Hidrica',           NULL, '2026-12-06', 0),
+('https://www.lasbambas.com/seccion-trabaja-con-nosotros-descubre',                                  'MMG Las Bambas S.A.', 'Programa DESCUBRE - Atraccion de Talento', NULL, '2026-12-06', 0),
 ('DEMO-DOC-001: Directorio interno simulado',               'DEMO-Autor-01',       'Seccion Compras',              NULL,         '2026-12-06', 1),
 ('DEMO-DOC-002: Informe de categorias simulado',            'DEMO-Autor-02',       'Categorias FRP',               '2025-03-15', '2026-12-06', 1),
 ('DEMO-DOC-003: Acta de homologacion simulada',             'DEMO-Autor-03',       'Proceso de Homologacion',      NULL,         '2026-12-06', 1);
@@ -74,9 +74,9 @@ INSERT INTO celdas_matriz (expediente_id, familia_funcional, nivel, aplica, prio
 
 -- 8. AFIRMACIONES (25): 7 estados de evidencia, 3 de vigencia, 1 con 2 versiones
 INSERT INTO afirmaciones (fuente_id, sujeto, atributo, valor, texto_literal, estado_evidencia, estado_vigencia, version, es_historico) VALUES
-(1,'Minera Las Bambas','portal_proveedores',    'https://www.lasbambas.com/proveedores', 'Portal oficial de registro de proveedores','confirmado_cliente','vigente_con_evidencia',1,0),
-(2,'Minera Las Bambas','sector',                'Mineria de cobre en Apurimac',          'Las Bambas es una operacion de mineria de cobre a tajo abierto','confirmado_cliente','vigente_con_evidencia',1,0),
-(3,'Minera Las Bambas','area_abastecimiento',   'Gerencia de Abastecimiento y Contratos','La Gerencia de Abastecimiento y Contratos gestiona la homologacion','confirmado_cliente','vigente_con_evidencia',1,0),
+(1,'Minera Las Bambas','programa_transformacion_digital','Programa DMX (Digital Mining Transformation)','Minera Las Bambas ha puesto en marcha su Programa de Transformacion Digital en Mineria (DMX)','confirmado_cliente','vigente_con_evidencia',1,0),
+(2,'Minera Las Bambas','casa_matriz_estandares',        'MMG Limited - estandares ICMM',              'Las Bambas opera con estandares de casa matriz MMG y lineamientos ambientales del ICMM','confirmado_cliente','vigente_con_evidencia',1,0),
+(3,'Minera Las Bambas','programa_talento',              'Programa DESCUBRE de atraccion de talento',  'Las Bambas recluta profesionales con cinco rasgos culturales: sostenibilidad, eficiencia, transformacion digital, diversidad e inclusion y seguridad','confirmado_cliente','vigente_con_evidencia',1,0),
 (4,'DEMO-P-001','cargo_actual','Gerente de Abastecimiento y Contratos','DEMO: ocupa el cargo de gerente de abastecimiento','declarado_profesional','vigente_con_evidencia',1,0),
 (4,'DEMO-P-002','cargo_actual','Procurement Superintendent',           'DEMO: superintendente de adquisiciones',           'reportado_tercero','vigente_con_evidencia',1,0),
 (5,'DEMO-P-003','cargo_actual','Analista de Compras',                  'DEMO: analista en compras',                        'corroborado_independiente','vigente_con_evidencia',1,0),

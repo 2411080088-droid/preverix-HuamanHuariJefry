@@ -103,6 +103,6 @@ CONSTRAINT chk_demo_prefix
 
 | # | Enlace | Fecha de consulta | Dato tomado |
 |---|---|---|---|
-| 1 | https://www.lasbambas.com/proveedores | 2026-12-06 | Portal oficial de registro de proveedores de Las Bambas |
-| 2 | https://www.lasbambas.com/sostenibilidad/reporte-2023 | 2026-12-06 | Reporte de Sostenibilidad 2023: sector minería de cobre, Apurímac |
-| 3 | https://www.lasbambas.com/operaciones | 2026-12-06 | Estructura organizacional: Gerencia de Abastecimiento y Contratos |
+| 1 | https://www.lasbambas.com/menu-principal-innovacion-programa-de-transformacion-digital-en-mineria | 2026-12-06 | Existencia del Programa de Transformación Digital (DMX) — confirma estructura de gestión corporativa activa en Las Bambas |
+| 2 | https://www.lasbambas.com/seccion-sostenibilidad-gestion-ambiental | 2026-12-06 | Gestión ambiental e hídrica — confirma operaciones activas en región Apurímac con estándares ICMM y casa matriz MMG |
+| 3 | https://www.lasbambas.com/seccion-trabaja-con-nosotros-descubre | 2026-12-06 | Programa DESCUBRE de atracción de talento — confirma que Las Bambas recluta profesionales activamente con cinco rasgos culturales declarados |
