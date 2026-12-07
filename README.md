@@ -33,3 +33,28 @@ PREVERIX es un motor de inteligencia comercial B2B que convierte dos datos de en
 | [.kiro/specs/preverix-pmv/requirements.md](.kiro/specs/preverix-pmv/requirements.md) | Requisitos del PMV (≥ 12 requisitos) |
 | [.kiro/specs/preverix-pmv/design.md](.kiro/specs/preverix-pmv/design.md) | Arquitectura C4, modelo ER, contratos IA y pantallas |
 | [.kiro/specs/preverix-pmv/tasks.md](.kiro/specs/preverix-pmv/tasks.md) | Lista de tareas de implementación |
+| [docs/bitacora-dia3.md](docs/bitacora-dia3.md) | Bitácora del Día 3: prompts, explicaciones, tareas y fuentes |
+
+---
+
+## Instalación (Día 3)
+
+### Requisitos
+- XAMPP con Apache y MySQL activos
+
+### Pasos
+
+1. **Copiar la carpeta del proyecto a htdocs:**
+   ```
+   Copia toda esta carpeta a: C:\xampp\htdocs\preverix\
+   ```
+
+2. **Crear la base de datos:** Abre `http://localhost/phpmyadmin`, crea una base llamada `preverix_db`.
+
+3. **Importar el schema:** En phpMyAdmin, selecciona `preverix_db` → pestaña SQL → pega el contenido de `database/schema.sql` → Ejecutar.
+
+4. **Importar los datos semilla:** Repite con `database/seed.sql`.
+
+5. **Configurar la conexión:** Copia `app/config/config.example.php` como `app/config/config.php`. Si tu MySQL tiene contraseña, edítala ahí.
+
+6. **Abrir la aplicación:** `http://localhost/preverix/`
