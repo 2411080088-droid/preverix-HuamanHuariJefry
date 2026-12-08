@@ -5,6 +5,7 @@
 
 # Configuración real de base de datos (usar config.example.php como plantilla)
 app/config/config.php
+config.php
 
 # Dependencias
 /vendor/

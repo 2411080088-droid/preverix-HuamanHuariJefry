@@ -34,13 +34,19 @@ class Afirmacion {
 
     // INV-6: corregir crea nueva version, marca anterior como historico
     public function corregir(int $id, array $datos): array {
+        // Leer ANTES de modificar
+        $original = $this->db->prepare('SELECT * FROM afirmaciones WHERE id=? AND es_historico=0');
+        $original->execute([$id]);
+        $fila = $original->fetch();
+
+        if (!$fila) {
+            return ['ok' => false, 'mensaje' => 'Afirmación no encontrada o ya es histórica.'];
+        }
+
         $this->db->beginTransaction();
         try {
             $this->db->prepare('UPDATE afirmaciones SET es_historico=1 WHERE id=?')
                      ->execute([$id]);
-            $original = $this->db->prepare('SELECT * FROM afirmaciones WHERE id=?');
-            $original->execute([$id]);
-            $fila = $original->fetch();
 
             $sql = 'INSERT INTO afirmaciones
                         (fuente_id, sujeto, atributo, valor, texto_literal,
@@ -58,8 +64,9 @@ class Afirmacion {
                 ':estado_vigencia'  => $datos['estado_vigencia']  ?? $fila['estado_vigencia'],
                 ':version'          => $fila['version'] + 1,
             ]);
+            $nuevoId = $this->db->lastInsertId();
             $this->db->commit();
-            return ['ok' => true, 'nuevo_id' => $this->db->lastInsertId()];
+            return ['ok' => true, 'nuevo_id' => $nuevoId];
         } catch (Exception $e) {
             $this->db->rollBack();
             return ['ok' => false, 'mensaje' => $e->getMessage()];

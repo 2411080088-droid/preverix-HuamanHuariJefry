@@ -26,8 +26,13 @@ class Cargo {
                        p.es_simulada      AS titular_simulado
                 FROM cargos c
                 JOIN organizaciones o ON o.id = c.organizacion_id
-                LEFT JOIN vinculos v  ON v.cargo_id = c.id AND v.es_historico = 0
-                LEFT JOIN personas p  ON p.id = v.persona_id
+                LEFT JOIN (
+                    SELECT cargo_id, persona_id
+                    FROM vinculos
+                    WHERE es_historico = 0
+                    GROUP BY cargo_id
+                ) v ON v.cargo_id = c.id
+                LEFT JOIN personas p ON p.id = v.persona_id
                 WHERE ' . implode(' AND ', $where) . '
                 ORDER BY c.familia_funcional, c.nivel';
         $stmt = $this->db->prepare($sql);
@@ -49,14 +54,20 @@ class Cargo {
     public function afirmaciones(int $cargoId): array {
         $cargo = $this->obtener($cargoId);
         if (!$cargo) return [];
+        // Busca por sujeto usando tanto el titulo como el id de cargo para mayor cobertura
         $stmt = $this->db->prepare(
             'SELECT a.*, f.enlace_o_documento, f.fecha_dato, f.fecha_consulta
              FROM afirmaciones a
              JOIN fuentes f ON f.id = a.fuente_id
-             WHERE a.sujeto = ? AND a.es_historico = 0
+             WHERE a.es_historico = 0
+               AND (a.sujeto = ? OR a.sujeto = ? OR a.sujeto LIKE ?)
              ORDER BY a.atributo'
         );
-        $stmt->execute([$cargo['titulo_original']]);
+        $stmt->execute([
+            $cargo['titulo_original'],
+            'cargo_' . $cargoId,
+            '%' . $cargo['titulo_original'] . '%'
+        ]);
         return $stmt->fetchAll();
     }
 }

@@ -48,7 +48,7 @@ function badgeEvidencia(string $estado): string {
         'validado_usuario'          => ['validado',    'Validado por el usuario'],
     ];
     [$cls, $label] = $map[$estado] ?? ['pendiente', $estado];
-    return "<span class=\"badge badge-{$cls}\">{$label}</span>";
+    return "<span class=\"badge badge-{$cls}\">" . htmlspecialchars($label) . "</span>";
 }
 
 function badgeVigencia(string $estado): string {
