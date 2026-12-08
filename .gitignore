@@ -3,9 +3,12 @@
 .env.local
 .env.*.local
 
-# Configuración real de base de datos (usar config.example.php como plantilla)
+# Configuración real de base de datos
 app/config/config.php
 config.php
+
+# Archivo .env con clave real
+.env
 
 # Dependencias
 /vendor/
