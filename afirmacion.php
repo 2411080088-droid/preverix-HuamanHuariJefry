@@ -8,13 +8,18 @@ $mensaje = '';
 $tipo    = '';
 
 $fuentes  = $db->query('SELECT id, enlace_o_documento, fecha_consulta FROM fuentes ORDER BY id')->fetchAll();
-$vigentes = $model->listarVigentes();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion'])) {
     if ($_POST['accion'] === 'nueva') {
-        if (empty($_POST['fuente_id'])) {
-            $mensaje = 'Error INV-1: fuente_id es obligatorio. Afirmación rechazada.';
+        if (empty($_POST['fuente_id']) || $_POST['fuente_id'] === '0' || $_POST['fuente_id'] === '') {
+            $mensaje = '❌ Error INV-1: fuente_id es obligatorio. Afirmación rechazada y motivo registrado en bitácora.';
             $tipo    = 'danger';
+            // Registrar en bitacora
+            try {
+                $dbErr = Database::getConnection();
+                $dbErr->prepare("INSERT INTO bitacora_errores (tipo, mensaje, contexto) VALUES (?,?,?)")
+                      ->execute(['INV-1', 'Afirmacion rechazada: fuente_id ausente', json_encode($_POST)]);
+            } catch(Exception $e) {}
         } elseif (empty($_POST['sujeto']) || empty($_POST['atributo']) || empty($_POST['valor'])) {
             $mensaje = 'Error: sujeto, atributo y valor son obligatorios.';
             $tipo    = 'danger';
@@ -29,8 +34,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion'])) {
         $mensaje = $res['ok'] ? '✅ Afirmación corregida. Nueva versión ID: ' . $res['nuevo_id'] . '.' : $res['mensaje'];
         $tipo    = $res['ok'] ? 'success' : 'danger';
     }
+    // recarga vigentes solo tras POST
     $vigentes = $model->listarVigentes();
 }
+
+// carga inicial de vigentes (una sola vez)
+$vigentes = $model->listarVigentes();
 
 layoutHead('P4 · Registrar / Corregir', 'afirmacion');
 ?>
@@ -147,6 +156,19 @@ layoutHead('P4 · Registrar / Corregir', 'afirmacion');
             <div class="form-group">
                 <label>Nuevo valor *</label>
                 <input type="text" name="valor" required>
+            </div>
+            <!-- Bug #7 corregido: selector de fuente en corrección -->
+            <div class="form-group">
+                <label>Nueva fuente <span style="color:var(--gray-400);">(opcional — mantiene la original si no se cambia)</span></label>
+                <select name="fuente_id">
+                    <option value="">— Mantener fuente original —</option>
+                    <?php foreach ($fuentes as $f): ?>
+                        <option value="<?= $f['id'] ?>">
+                            [<?= $f['id'] ?>] <?= htmlspecialchars(substr($f['enlace_o_documento'], 0, 50)) ?>
+                            · <?= htmlspecialchars($f['fecha_consulta']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
             </div>
             <div class="form-group">
                 <label>Nuevo estado de evidencia</label>

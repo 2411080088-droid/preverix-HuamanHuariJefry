@@ -87,7 +87,7 @@ class Afirmacion {
         $stmt = $this->db->prepare(
             'SELECT * FROM afirmaciones
              WHERE sujeto=? AND atributo=?
-             ORDER BY version ASC'
+             ORDER BY version ASC, id ASC'
         );
         $stmt->execute([$sujeto, $atributo]);
         return $stmt->fetchAll();
