@@ -56,17 +56,19 @@ PREVERIX es un motor de inteligencia comercial B2B que convierte dos datos de en
 
 2. **Crear la base de datos:** Abre `http://localhost/phpmyadmin`, crea una base llamada `preverix_db`.
 
-3. **Importar el schema:** En phpMyAdmin, selecciona `preverix_db` → pestaña SQL → pega el contenido de `database/schema.sql` → Ejecutar.
+3. **Importar el schema:** En phpMyAdmin, selecciona `preverix_db` → pestaña SQL → importa `database/schema.sql`. Los scripts usan la base seleccionada; créala antes de importar.
 
 4. **Importar los datos semilla:** Repite con `database/seed.sql`.
 
 5. **Aplicar la migración del Día 4:** Ejecuta `database/migration_dia4.sql` una sola vez en phpMyAdmin; agrega el tipo de fuente y la tabla de descartes que necesita el extractor.
 
-6. **Configurar la conexión:** Copia `app/config/config.example.php` como `app/config/config.php`. Si tu MySQL tiene contraseña, edítala ahí.
+6. **Aplicar la migración del Día 5:** Ejecuta `database/migration_dia5.sql` para crear la tabla de informes.
 
-7. **Aplicar los datos oficiales de la matriz:** Ejecuta `database/migration_matriz_roles_oficiales.sql` después de la migración del Día 5. Agrega cuatro vacantes publicadas por MMG para Las Bambas, con sus fuentes y sin crear titulares ficticios.
+7. **Configurar la conexión:** Copia `app/config/config.example.php` como `app/config/config.php`. Si tu MySQL tiene contraseña, edítala ahí.
 
-8. **Abrir la aplicación:** `http://localhost/preverix/`
+8. **Aplicar los datos oficiales de la matriz:** Ejecuta `database/migration_matriz_roles_oficiales.sql` después de la migración del Día 5. Agrega cuatro vacantes publicadas por MMG para Las Bambas, con sus fuentes y sin crear titulares ficticios.
+
+9. **Abrir la aplicación:** `http://localhost/preverix/`
 
 ## Día 5 · Agentes y orquestación
 

@@ -1,7 +1,5 @@
 -- Cargos publicados en las vacantes oficiales de MMG para Las Bambas.
 -- Consultado el 2026-12-11. No se crean personas ni titulares ficticios.
-USE preverix_db;
-
 INSERT INTO fuentes
     (enlace_o_documento, autor, seccion, fecha_dato, fecha_consulta, es_simulada, tipo_fuente)
 SELECT 'https://careers.mmg.com/jobs/supervisor-a-de-servicios-auxiliares-mina-las-bambas-mine-apurimac-peru-d7ba1408-8ba9-493c-8991-c117e0ea82e7',

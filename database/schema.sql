@@ -4,10 +4,6 @@
 -- INV-1 a INV-6 e INV-8 se hacen cumplir con restricciones
 -- =============================================================
 
-CREATE DATABASE IF NOT EXISTS preverix_db
-  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE preverix_db;
-
 -- 1. ORGANIZACIONES
 CREATE TABLE organizaciones (
     id               INT AUTO_INCREMENT PRIMARY KEY,

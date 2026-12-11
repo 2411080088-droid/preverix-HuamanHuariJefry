@@ -1,8 +1,6 @@
 -- migration_dia4.sql
 -- Enmiendas al modelo de datos para el Día 4
 
-USE preverix_db;
-
 -- 1. Agregar tipo_fuente a la tabla fuentes
 ALTER TABLE fuentes
     ADD COLUMN tipo_fuente ENUM('oficial_cliente','declaracion_profesional','tercero')

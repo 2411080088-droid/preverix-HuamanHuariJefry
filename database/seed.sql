@@ -3,8 +3,6 @@
 -- Regla: organización y fuentes oficiales son reales.
 -- Todo lo demás lleva prefijo DEMO-.
 -- =============================================================
-USE preverix_db;
-
 -- 1. ORGANIZACIÓN REAL
 INSERT INTO organizaciones (razon_social, nombre_comercial, alias_es, alias_en, dominio_oficial) VALUES
 ('MMG Las Bambas S.A.', 'Minera Las Bambas', 'Las Bambas', 'Las Bambas Mine', 'www.lasbambas.com');
