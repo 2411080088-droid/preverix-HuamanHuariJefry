@@ -30,6 +30,19 @@
 - Repetir F4 desde incógnito y verificar datos DEMO.
 - Confirmar que ninguna clave está en el repositorio.
 
+## Despliegue en InfinityFree
+
+La aplicación web usa PHP y MySQL, por lo que puede alojarse en InfinityFree. El agente estratega llama a Gemini y el extractor llama a Groq desde PHP por HTTPS; InfinityFree permite conexiones salientes por el puerto 443. Esto es distinto del servidor MCP externo: InfinityFree Free bloquea el acceso automatizado entrante a la web y no ejecuta el servidor MCP de Python.
+
+1. Crea una cuenta de hosting y una base MySQL en el panel de InfinityFree. Copia el host, nombre de base, usuario y contraseña que muestra el panel.
+2. Sube los archivos de la aplicación a `htdocs` usando File Manager o FTP. No subas `.git`, `Dockerfile` ni necesitas `render.yaml`.
+3. En el servidor, copia `app/config/config.example.php` como `app/config/config.php` y reemplaza los valores de `DB_HOST`, `DB_NAME`, `DB_USER` y `DB_PASS` por los del panel. Usa el puerto que indique el proveedor; normalmente es `3306`. Este archivo está excluido de Git, así que hay que crearlo también en el hosting.
+4. Importa en phpMyAdmin de InfinityFree `database/schema.sql`, `database/seed.sql`, `database/migration_dia4.sql` y `database/migration_dia5.sql`, en ese orden.
+5. Sube `.env` a la raíz de la aplicación con `GROQ_API_KEY` y `GEMINI_API_KEY` si vas a usar esas funciones. El `.htaccess` de la raíz bloquea el acceso web directo a ese archivo.
+6. Prueba las funciones desde la página en un navegador normal. El agente estratega de la app es PHP y no depende del servidor MCP de Python.
+
+El servidor `mcp/servidor.py` usa MCP por `stdio` y está pensado para ejecutarse localmente desde VS Code; no hace falta subirlo para que funcione el agente de la página. El acceso externo automatizado a la web (por ejemplo, un cliente MCP o un webhook) no está disponible en el plan gratuito de InfinityFree.
+
 ## Despliegue en Render
 
 El Blueprint está en `render.yaml` y usa `Dockerfile` para publicar la aplicación PHP.
