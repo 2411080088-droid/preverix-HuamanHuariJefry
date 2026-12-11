@@ -5,6 +5,10 @@ require_once __DIR__ . '/app/views/layout.php';
 
 $auditoria = (new Auditor())->auditar();
 $cargoModel = new Cargo();
+$cargosPorCelda = [];
+foreach ($cargoModel->listar() as $cargo) {
+    $cargosPorCelda[$cargo['familia_funcional']][$cargo['nivel']][] = $cargo['titulo_original'];
+}
 $familias = ['compras_bienes', 'contratos', 'usuario_tecnico'];
 $niveles = ['gerencia', 'jefatura', 'profesional'];
 $familiaSeleccionada = $_GET['familia'] ?? '';
@@ -36,7 +40,7 @@ layoutHead('P5 · Mapa familia × nivel', 'mapa');
 <div class="page-header">
     <div>
         <h1><span class="page-num">P5</span> Mapa familia × nivel</h1>
-        <p class="page-desc">Cobertura calculada por el auditor de código. Haz clic en una celda para ver sus cargos y evidencia.</p>
+        <p class="page-desc">Cada celda muestra sus cargos registrados. Haz clic para revisar sus afirmaciones y fuentes.</p>
     </div>
 </div>
 
@@ -67,6 +71,13 @@ layoutHead('P5 · Mapa familia × nivel', 'mapa');
                                    href="?familia=<?= urlencode($familia) ?>&nivel=<?= urlencode($nivel) ?>">
                                     <strong><?= htmlspecialchars($celda['motivo']) ?></strong>
                                     <span><?= $celda['cargos'] ?> cargos · <?= $celda['afirmaciones'] ?> afirmaciones</span>
+                                    <?php if (!empty($cargosPorCelda[$familia][$nivel])): ?>
+                                        <ul class="matrix-role-list">
+                                            <?php foreach ($cargosPorCelda[$familia][$nivel] as $titulo): ?>
+                                                <li><?= htmlspecialchars($titulo) ?></li>
+                                            <?php endforeach; ?>
+                                        </ul>
+                                    <?php endif; ?>
                                     <?php if ($celda['simulado']): ?>
                                         <span class="tag-simulado">Simulado</span>
                                     <?php endif; ?>

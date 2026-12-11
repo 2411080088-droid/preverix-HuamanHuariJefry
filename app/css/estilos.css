@@ -350,6 +350,20 @@ tbody tr:last-child td { border-bottom: none; }
     border:1px solid var(--gray-200);
 }
 .matrix-cell span { font-size:11px; }
+.matrix-role-list {
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+    margin:4px 0 0;
+    padding:0;
+    list-style:none;
+}
+.matrix-role-list li {
+    font-size:11px;
+    font-weight:500;
+    line-height:1.35;
+    overflow-wrap:anywhere;
+}
 .matrix-no_aplica { background:#f1f5f9; color:#64748b; }
 .matrix-sin_evidencia { background:#fee2e2; color:#991b1b; }
 .matrix-solo_sugerida { background:#fef3c7; color:#92400e; }
