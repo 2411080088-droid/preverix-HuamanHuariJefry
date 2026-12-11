@@ -37,7 +37,7 @@ La aplicación web usa PHP y MySQL, por lo que puede alojarse en InfinityFree. E
 1. Crea una cuenta de hosting y una base MySQL en el panel de InfinityFree. Copia el host, nombre de base, usuario y contraseña que muestra el panel.
 2. Sube los archivos de la aplicación a `htdocs` usando File Manager o FTP. No subas `.git`, `Dockerfile` ni necesitas `render.yaml`.
 3. En el servidor, copia `app/config/config.example.php` como `app/config/config.php` y reemplaza los valores de `DB_HOST`, `DB_NAME`, `DB_USER` y `DB_PASS` por los del panel. Usa el puerto que indique el proveedor; normalmente es `3306`. Este archivo está excluido de Git, así que hay que crearlo también en el hosting.
-4. Importa en phpMyAdmin de InfinityFree `database/schema.sql`, `database/seed.sql`, `database/migration_dia4.sql` y `database/migration_dia5.sql`, en ese orden.
+4. Importa en phpMyAdmin de InfinityFree `database/schema.sql`, `database/seed.sql`, `database/migration_dia4.sql`, `database/migration_dia5.sql` y `database/migration_matriz_roles_oficiales.sql`, en ese orden.
 5. Sube `.env` a la raíz de la aplicación con `GROQ_API_KEY` y `GEMINI_API_KEY` si vas a usar esas funciones. El `.htaccess` de la raíz bloquea el acceso web directo a ese archivo.
 6. Prueba las funciones desde la página en un navegador normal. El agente estratega de la app es PHP y no depende del servidor MCP de Python.
 

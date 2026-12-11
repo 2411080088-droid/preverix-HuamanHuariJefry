@@ -64,7 +64,9 @@ PREVERIX es un motor de inteligencia comercial B2B que convierte dos datos de en
 
 6. **Configurar la conexión:** Copia `app/config/config.example.php` como `app/config/config.php`. Si tu MySQL tiene contraseña, edítala ahí.
 
-7. **Abrir la aplicación:** `http://localhost/preverix/`
+7. **Aplicar los datos oficiales de la matriz:** Ejecuta `database/migration_matriz_roles_oficiales.sql` después de la migración del Día 5. Agrega cuatro vacantes publicadas por MMG para Las Bambas, con sus fuentes y sin crear titulares ficticios.
+
+8. **Abrir la aplicación:** `http://localhost/preverix/`
 
 ## Día 5 · Agentes y orquestación
 

@@ -119,6 +119,8 @@ layoutHead('P5 · Mapa familia × nivel', 'mapa');
                             <?= htmlspecialchars($afirmacion['valor']) ?>
                             <?= badgeEvidencia($afirmacion['estado_evidencia']) ?>
                             <?php if ($afirmacion['fuente_simulada']): ?><span class="tag-simulado">Simulado</span><?php endif; ?>
+                            · <a href="<?= htmlspecialchars($afirmacion['enlace_o_documento'], ENT_QUOTES, 'UTF-8') ?>"
+                                 target="_blank" rel="noopener noreferrer">Ver fuente</a>
                         </li>
                     <?php endforeach; ?>
                 </ul>
