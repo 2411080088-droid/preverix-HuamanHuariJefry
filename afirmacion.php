@@ -11,7 +11,12 @@ $fuentes  = $db->query('SELECT id, enlace_o_documento, fecha_consulta FROM fuent
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion'])) {
     if ($_POST['accion'] === 'nueva') {
-        if (empty($_POST['fuente_id']) || $_POST['fuente_id'] === '0' || $_POST['fuente_id'] === '') {
+        $fuenteId = filter_var(
+            $_POST['fuente_id'] ?? null,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+        if ($fuenteId === false) {
             $mensaje = '❌ Error INV-1: fuente_id es obligatorio. Afirmación rechazada y motivo registrado en bitácora.';
             $tipo    = 'danger';
             // Registrar en bitacora
@@ -24,6 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion'])) {
             $mensaje = 'Error: sujeto, atributo y valor son obligatorios.';
             $tipo    = 'danger';
         } else {
+            $_POST['fuente_id'] = $fuenteId;
             $res = $model->crear($_POST);
             $mensaje = $res['ok'] ? '✅ Afirmación registrada (ID: ' . $res['id'] . ').' : $res['mensaje'];
             $tipo    = $res['ok'] ? 'success' : 'danger';

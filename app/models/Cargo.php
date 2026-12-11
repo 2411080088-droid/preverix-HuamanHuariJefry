@@ -56,7 +56,8 @@ class Cargo {
         if (!$cargo) return [];
         // Busca por sujeto usando tanto el titulo como el id de cargo para mayor cobertura
         $stmt = $this->db->prepare(
-            'SELECT a.*, f.enlace_o_documento, f.fecha_dato, f.fecha_consulta
+            '            SELECT a.*, f.enlace_o_documento, f.fecha_dato, f.fecha_consulta,
+                   f.es_simulada AS fuente_simulada
              FROM afirmaciones a
              JOIN fuentes f ON f.id = a.fuente_id
              WHERE a.es_historico = 0

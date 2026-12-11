@@ -266,6 +266,15 @@ erDiagram
 
 **Reglas que debe cumplir:** Separa pertinencia de confianza. No inventa solicitudes de cotización ni contactos.
 
+#### Enmienda Día 5 · Auditor, agente y orquestación
+
+- El auditor es código sin IA. Clasifica las nueve celdas con los cinco estados y nunca declara cobertura total.
+- Si no hay vacíos, responde literalmente: «Sin vacíos detectados en las fuentes registradas; esto no prueba que no existan otros cargos».
+- El agente usa herramientas de solo lectura y devuelve un plan R01 de cinco a ocho pasos.
+- `PlanR01Validator` valida citas, pertinencia, confianza, seis hitos y advertencia antes de mostrar el plan.
+- La aceptación humana guarda acciones pendientes; el agente no escribe en la base.
+- El flujo n8n consume `app/api/auditoria.php`, resume los vacíos y guarda el texto en `app/api/informe.php`.
+
 #### Ejemplo de entrada (JSON — consultado por el agente desde el MCP)
 
 ```json

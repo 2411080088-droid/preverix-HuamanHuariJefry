@@ -10,7 +10,12 @@ class Afirmacion {
 
     // INV-1: rechaza si no hay fuente_id
     public function crear(array $datos): array {
-        if (empty($datos['fuente_id'])) {
+        $fuenteId = filter_var(
+            $datos['fuente_id'] ?? null,
+            FILTER_VALIDATE_INT,
+            ['options' => ['min_range' => 1]]
+        );
+        if ($fuenteId === false) {
             $this->registrarError('INV-1', 'Afirmacion rechazada: fuente_id ausente', json_encode($datos));
             return ['ok' => false, 'mensaje' => 'Afirmacion rechazada: fuente_id es obligatorio.'];
         }
@@ -21,7 +26,7 @@ class Afirmacion {
                         :estado_evidencia,:estado_vigencia,1,0)';
         $stmt = $this->db->prepare($sql);
         $stmt->execute([
-            ':fuente_id'        => $datos['fuente_id'],
+            ':fuente_id'        => $fuenteId,
             ':sujeto'           => $datos['sujeto'],
             ':atributo'         => $datos['atributo'],
             ':valor'            => $datos['valor'],

@@ -2,7 +2,7 @@
 -- Ejecutar en phpMyAdmin como root
 
 CREATE USER IF NOT EXISTS 'preverix_mcp'@'localhost'
-    IDENTIFIED BY 'preverix_readonly_2026';
+    IDENTIFIED BY 'cambia_esta_clave';
 
 GRANT SELECT ON preverix_db.* TO 'preverix_mcp'@'localhost';
 

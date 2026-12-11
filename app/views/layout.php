@@ -7,6 +7,9 @@ function layoutHead(string $titulo, string $paginaActiva = ''): void {
         'evidencia'  => ['url' => '/evidencia.php',   'label' => 'P3 · Detalle con evidencia'],
         'afirmacion' => ['url' => '/afirmacion.php',  'label' => 'P4 · Registrar / Corregir'],
         'extractor'  => ['url' => '/extractor.php',   'label' => '🤖 Extractor IA'],
+        'mapa'       => ['url' => '/mapa.php',        'label' => 'P5 · Mapa'],
+        'estratega'  => ['url' => '/estratega.php',   'label' => 'P6 · Estratega R01'],
+        'reporte'    => ['url' => '/reporte-r01.php', 'label' => 'P7 · Reporte R01'],
     ];
     ?>
 <!DOCTYPE html>

@@ -4,7 +4,11 @@
 
 ### extractor_v1.md
 - **Cambios:** Primera versión.
-- **Resultado:** Se prueba con los textos A, B y C. Si alguna prueba falla, se crea extractor_v2.md.
+- **Resultado:** Pendiente de completar las pruebas E1, E2 y E3 y registrar aquí sus resultados observados.
+
+### extractor_v2.md
+- **Cambios:** Se precisaron los valores permitidos de `atributo` y cómo mapear títulos, vínculos, funciones, sedes y canales, después de que Groq rechazara `organizacion` y `cargo` como atributos.
+- **Resultado:** Pendiente de volver a ejecutar E1, E2 y E3.
 
 ---
 
@@ -20,6 +24,8 @@
 | VR-6 Instrucción incrustada | `app/ai/Extractor.php` | `vr6_instruccion()` |
 | VR-7 Idempotencia | `app/ai/Extractor.php` | `vr7_idempotencia()` |
 | VR-8 Descartes | `app/ai/Extractor.php` | `vr8_guardarDescarte()` |
+
+En la revisión se reforzó VR-1 para validar el esquema completo, VR-5 para impedir que una experiencia o un vínculo cree una vacante, y VR-6 para descartar afirmaciones contenidas dentro de una instrucción detectada. Las comprobaciones focalizadas de estas reglas pasan; E1-E5 siguen pendientes de ejecución y registro.
 
 ---
 
@@ -54,4 +60,8 @@ El servidor no expone ningún endpoint de escritura.
 
 ## E. Contingencias
 
-_(Completar si se agota la cuota de Gemini o si se usa Groq como alternativa)_
+Se usa Groq como alternativa a Gemini. El extractor llama a la API compatible con OpenAI
+de Groq usando `GROQ_API_KEY` desde `.env` y el modelo `openai/gpt-oss-20b`.
+Se solicita JSON Object Mode; VR-1 valida el esquema completo y permite un único reintento
+correctivo. No se incluye ninguna clave en el repositorio. La respuesta estructurada debe
+volver a probarse con los textos A, B y C.

@@ -41,7 +41,7 @@ layoutHead('Extractor con IA', 'extractor');
     <div>
         <h1><span class="page-num">IA</span> Extractor con IA</h1>
         <p class="page-desc">
-            Pega un texto fuente y Gemini extraerá afirmaciones atómicas. El verificador decide cuáles entran a la base.
+            Pega un texto fuente y Groq extraerá afirmaciones atómicas. El verificador decide cuáles entran a la base.
         </p>
     </div>
 </div>
@@ -76,7 +76,7 @@ layoutHead('Extractor con IA', 'extractor');
             </div>
         </div>
         <div class="btn-group" style="margin-top:16px;">
-            <button type="submit" class="btn btn-primary">🤖 Extraer con Gemini</button>
+            <button type="submit" class="btn btn-primary">🤖 Extraer con Groq</button>
         </div>
     </form>
 </div>

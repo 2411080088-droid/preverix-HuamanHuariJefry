@@ -5,6 +5,7 @@ require_once __DIR__ . '/app/views/layout.php';
 
 $cargoModel      = new Cargo();
 $afirmacionModel = new Afirmacion();
+$db              = Database::getConnection();
 
 $cargoId = isset($_GET['cargo_id']) ? (int)$_GET['cargo_id'] : 0;
 $cargo   = $cargoId ? $cargoModel->obtener($cargoId) : null;
@@ -16,6 +17,10 @@ if ($cargo) {
 $hSujeto = $_GET['hist_sujeto'] ?? null;
 $hAttr   = $_GET['hist_attr']   ?? null;
 $historialSel = ($hSujeto && $hAttr) ? $afirmacionModel->listarHistorial($hSujeto, $hAttr) : [];
+$soloHistorial = (!$cargo && $hSujeto && $hAttr);
+
+// Todos los cargos para el selector
+$todosCargos = $cargoModel->listar([]);
 
 layoutHead('P3 · Detalle con evidencia', 'evidencia');
 ?>
@@ -36,10 +41,67 @@ layoutHead('P3 · Detalle con evidencia', 'evidencia');
     <?php endif; ?>
 </div>
 
-<?php if (!$cargo): ?>
+<!-- Selector de cargo -->
+<div class="card">
+    <div class="card-header"><h2>🔎 Seleccionar cargo</h2></div>
+    <form method="GET" style="display:flex; gap:12px; align-items:flex-end;">
+        <div class="form-group" style="flex:1">
+            <label>Cargo</label>
+            <select name="cargo_id">
+                <option value="">— Selecciona un cargo —</option>
+                <?php foreach ($todosCargos as $c): ?>
+                    <option value="<?= $c['id'] ?>" <?= $cargoId == $c['id'] ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($c['titulo_original']) ?>
+                        (<?= htmlspecialchars($c['familia_funcional']) ?> · <?= htmlspecialchars($c['nivel']) ?>)
+                        <?= $c['titular'] ? '— ' . htmlspecialchars($c['titular']) : '— Sin titular' ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Ver evidencia</button>
+    </form>
+</div>
+
+<?php if (!$cargo && !$soloHistorial): ?>
     <div class="alert alert-info">
         Selecciona un cargo desde el <a href="directorio.php"><strong>Directorio</strong></a> para ver su evidencia.
     </div>
+
+<?php elseif ($soloHistorial): ?>
+<!-- Historial directo sin cargo -->
+<div class="card">
+    <div class="card-header">
+        <h2>🕐 Historial de versiones: «<?= htmlspecialchars($hAttr) ?>» — sujeto: <?= htmlspecialchars($hSujeto) ?></h2>
+        <small style="color:var(--gray-400)">INV-6: una corrección no sobrescribe, crea una versión nueva</small>
+    </div>
+    <div class="table-wrapper">
+    <table>
+        <thead>
+            <tr><th>Versión</th><th>Valor</th><th>Evidencia</th><th>Vigencia</th><th>Estado</th></tr>
+        </thead>
+        <tbody>
+        <?php foreach ($historialSel as $h): ?>
+            <tr class="<?= $h['es_historico'] ? 'history-row' : '' ?>">
+                <td><strong>v<?= $h['version'] ?></strong></td>
+                <td><?= htmlspecialchars($h['valor']) ?></td>
+                <td><?= badgeEvidencia($h['estado_evidencia']) ?></td>
+                <td><?= badgeVigencia($h['estado_vigencia']) ?></td>
+                <td>
+                    <?php if ($h['es_historico']): ?>
+                        <span style="color:var(--gray-400); font-size:12px;">Histórico</span>
+                    <?php else: ?>
+                        <span style="color:var(--success); font-weight:600; font-size:12px;">✓ Vigente</span>
+                    <?php endif; ?>
+                </td>
+            </tr>
+        <?php endforeach; ?>
+        <?php if (!$historialSel): ?>
+            <tr><td colspan="5" style="text-align:center;color:var(--gray-400);padding:20px;">No se encontró historial para ese sujeto y atributo.</td></tr>
+        <?php endif; ?>
+        </tbody>
+    </table>
+    </div>
+</div>
 
 <?php else: ?>
 

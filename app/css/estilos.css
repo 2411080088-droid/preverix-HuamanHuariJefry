@@ -334,3 +334,57 @@ tbody tr:last-child td { border-bottom: none; }
     .detail-grid { grid-template-columns:1fr; }
     .detail-label { border-bottom:none; padding-bottom:2px; }
 }
+
+/* ── Día 5: mapa, agente y reporte ── */
+.matrix-scroll { overflow-x:auto; }
+.matrix-table td { padding:8px; }
+.matrix-cell {
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    min-height:92px;
+    padding:12px;
+    border-radius:6px;
+    color:var(--gray-800);
+    text-decoration:none;
+    border:1px solid var(--gray-200);
+}
+.matrix-cell span { font-size:11px; }
+.matrix-no_aplica { background:#f1f5f9; color:#64748b; }
+.matrix-sin_evidencia { background:#fee2e2; color:#991b1b; }
+.matrix-solo_sugerida { background:#fef3c7; color:#92400e; }
+.matrix-evidencia_parcial { background:#dbeafe; color:#1d4ed8; }
+.matrix-con_evidencia_cliente { background:#dcfce7; color:#166534; }
+.gap-list { padding-left:20px; display:flex; flex-direction:column; gap:8px; }
+.detail-block { border-top:1px solid var(--gray-200); padding:14px 0; }
+.detail-block:first-of-type { border-top:none; }
+.detail-block > div { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.detail-block small { color:var(--gray-600); }
+.detail-block ul { margin-top:8px; padding-left:20px; }
+.detail-block li { margin-bottom:6px; }
+.muted { color:var(--gray-400); }
+.tool-call { background:var(--gray-50); border:1px solid var(--gray-200); padding:10px; margin-bottom:8px; border-radius:6px; }
+.tool-call code { display:block; margin-top:6px; overflow-wrap:anywhere; }
+.report-actions { display:flex; justify-content:flex-end; margin-bottom:16px; }
+.report-page { background:#fff; border:1px solid var(--gray-200); padding:28px; }
+.report-heading { border-bottom:2px solid var(--primary); margin-bottom:20px; padding-bottom:12px; }
+.report-page section { margin-bottom:24px; }
+.report-page h2 { font-size:18px; margin-bottom:10px; }
+.report-ficha { display:grid; grid-template-columns:120px 1fr; gap:8px 16px; }
+.report-ficha dt { font-weight:700; }
+.report-matrix td { text-align:center; }
+.report-matrix td.matrix-no_aplica { background:#f1f5f9; }
+.report-matrix td.matrix-sin_evidencia { background:#fee2e2; }
+.report-matrix td.matrix-solo_sugerida { background:#fef3c7; }
+.report-matrix td.matrix-evidencia_parcial { background:#dbeafe; }
+.report-matrix td.matrix-con_evidencia_cliente { background:#dcfce7; }
+.report-warning { font-weight:700; margin-top:16px; }
+
+@media print {
+    nav, .report-actions, .breadcrumb, .page-header { display:none !important; }
+    body { background:#fff; font-size:11px; }
+    .container { max-width:none; padding:0; }
+    .report-page { border:none; padding:0; }
+    .report-page table { font-size:10px; }
+    .report-page section { break-inside:avoid; }
+}

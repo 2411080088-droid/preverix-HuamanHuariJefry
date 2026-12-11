@@ -1,0 +1,183 @@
+{
+  "name": "Auditoria PREVERIX",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1f4f1403-4d31-4f5d-b181-4814c4f2ae9f",
+      "name": "Disparador manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        80,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "http://localhost/preverix/app/api/auditoria.php",
+        "sendHeaders": false,
+        "sendBody": false,
+        "options": {}
+      },
+      "id": "f293670f-44ca-4052-83d5-e834f26f072a",
+      "name": "Auditoria HTTP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        300,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "72a02b07-916c-4e4a-8d30-28d49054ec48",
+              "leftValue": "={{ $json.vacios.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0f03e4d7-fbda-45be-b0d4-e289e5948489",
+      "name": "Hay vacios",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "={{ $env.GEMINI_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify({ contents: [{ parts: [{ text: 'Resume en cinco lineas los vacios del auditor. Usa solo el JSON recibido y no inventes datos.\\n' + JSON.stringify($json) }] }] }) }}",
+        "options": {}
+      },
+      "id": "f194a352-47c7-41b7-aaf4-866afccf31c1",
+      "name": "Gemini resumen",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        760,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost/preverix/app/api/informe.php",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ JSON.stringify({ texto: $json.candidates ? $json.candidates[0].content.parts[0].text : 'Sin vacíos detectados en las fuentes registradas; esto no prueba que no existan otros cargos.' }) }}",
+        "options": {}
+      },
+      "id": "4a4cc58a-fbd0-43e7-a202-5bea4da911b3",
+      "name": "Guardar informe",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1020,
+        300
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Disparador manual": {
+      "main": [
+        [
+          {
+            "node": "Auditoria HTTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auditoria HTTP": {
+      "main": [
+        [
+          {
+            "node": "Hay vacios",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hay vacios": {
+      "main": [
+        [
+          {
+            "node": "Gemini resumen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardar informe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gemini resumen": {
+      "main": [
+        [
+          {
+            "node": "Guardar informe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "844f43a3-e39a-4d83-9def-5dd5305fa296",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

@@ -34,6 +34,11 @@ PREVERIX es un motor de inteligencia comercial B2B que convierte dos datos de en
 | [.kiro/specs/preverix-pmv/design.md](.kiro/specs/preverix-pmv/design.md) | Arquitectura C4, modelo ER, contratos IA y pantallas |
 | [.kiro/specs/preverix-pmv/tasks.md](.kiro/specs/preverix-pmv/tasks.md) | Lista de tareas de implementación |
 | [docs/bitacora-dia3.md](docs/bitacora-dia3.md) | Bitácora del Día 3: prompts, explicaciones, tareas y fuentes |
+| [docs/seguridad.md](docs/seguridad.md) | Revisión S1–S6 del Día 6 |
+| [docs/gobernanza.md](docs/gobernanza.md) | Finalidad, datos, uso responsable de IA y riesgos |
+| [docs/despliegue.md](docs/despliegue.md) | Estado del despliegue y pendientes públicos |
+| [docs/acta-aceptacion.md](docs/acta-aceptacion.md) | Acta de aceptación de la versión v1.0 |
+| [docs/bitacora-dia6.md](docs/bitacora-dia6.md) | Decisiones, enmiendas y pruebas del Día 6 |
 
 ---
 
@@ -55,6 +60,24 @@ PREVERIX es un motor de inteligencia comercial B2B que convierte dos datos de en
 
 4. **Importar los datos semilla:** Repite con `database/seed.sql`.
 
-5. **Configurar la conexión:** Copia `app/config/config.example.php` como `app/config/config.php`. Si tu MySQL tiene contraseña, edítala ahí.
+5. **Aplicar la migración del Día 4:** Ejecuta `database/migration_dia4.sql` una sola vez en phpMyAdmin; agrega el tipo de fuente y la tabla de descartes que necesita el extractor.
 
-6. **Abrir la aplicación:** `http://localhost/preverix/`
+6. **Configurar la conexión:** Copia `app/config/config.example.php` como `app/config/config.php`. Si tu MySQL tiene contraseña, edítala ahí.
+
+7. **Abrir la aplicación:** `http://localhost/preverix/`
+
+## Día 5 · Agentes y orquestación
+
+1. Aplica `database/migration_dia5.sql` para crear la tabla `informes`.
+2. Configura `GEMINI_API_KEY` en `.env` para el agente y el flujo n8n.
+3. Configura el usuario de solo lectura `preverix_mcp` si usarás el servidor MCP.
+4. Abre `mapa.php` para el auditor y `estratega.php` para el agente R01.
+5. Importa `n8n/flujo_auditoria.json` en n8n y define `GEMINI_API_KEY` como variable de entorno.
+
+Los documentos del Día 5 están en `docs/pruebas-dia5.md`, `docs/bitacora-dia5.md` y `docs/reporte-r01.pdf`.
+
+## Día 6 · Calidad, seguridad y demostración
+
+- Ejecutar `php phpunit.phar tests` para correr las 15 pruebas deterministas.
+- Los textos adversarios están en `tests/ataques/`.
+- Los documentos de cierre están en `docs/seguridad.md`, `docs/gobernanza.md`, `docs/despliegue.md`, `docs/acta-aceptacion.md` y `docs/bitacora-dia6.md`.
