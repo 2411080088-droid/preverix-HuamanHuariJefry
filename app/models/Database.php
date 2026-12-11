@@ -7,7 +7,8 @@ class Database {
 
     public static function getConnection(): PDO {
         if (self::$instance === null) {
-            $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET;
+            $port = defined('DB_PORT') ? DB_PORT : '3306';
+            $dsn = 'mysql:host=' . DB_HOST . ';port=' . $port . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET;
             self::$instance = new PDO($dsn, DB_USER, DB_PASS, [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -21,7 +22,8 @@ class Database {
         if (self::$readOnlyInstance === null) {
             $user = defined('DB_READ_USER') ? DB_READ_USER : DB_USER;
             $pass = defined('DB_READ_PASS') ? DB_READ_PASS : DB_PASS;
-            $dsn = 'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET;
+            $port = defined('DB_PORT') ? DB_PORT : '3306';
+            $dsn = 'mysql:host=' . DB_HOST . ';port=' . $port . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET;
             self::$readOnlyInstance = new PDO($dsn, $user, $pass, [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,

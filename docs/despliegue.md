@@ -30,6 +30,18 @@
 - Repetir F4 desde incógnito y verificar datos DEMO.
 - Confirmar que ninguna clave está en el repositorio.
 
+## Despliegue en Render
+
+El Blueprint está en `render.yaml` y usa `Dockerfile` para publicar la aplicación PHP.
+
+1. En Render, crea un Blueprint desde el repositorio y deja `render.yaml` como **Render Blueprint Path**.
+2. Proporciona las variables `DB_HOST`, `DB_NAME`, `DB_USER` y `DB_PASS` de una base de datos MySQL externa. Render no crea una base MySQL con este Blueprint.
+3. Usa `DB_PORT` si tu proveedor no usa el puerto `3306`. Si no tienes un usuario de solo lectura, `DB_READ_USER` y `DB_READ_PASS` pueden quedar vacíos y se usarán las credenciales principales.
+4. Importa en esa base `database/schema.sql`, `database/seed.sql`, `database/migration_dia4.sql` y `database/migration_dia5.sql`, en ese orden.
+5. Define `GEMINI_API_KEY` si vas a usar las funciones de IA.
+
+La configuración local `app/config/config.php` se excluye de la imagen; el contenedor genera su configuración a partir de las variables de entorno y mantiene los valores locales como fallback.
+
 ## Evidencia
 
 - `README.md`: instalación local.
